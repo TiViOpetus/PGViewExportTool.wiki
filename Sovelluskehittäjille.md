@@ -19,4 +19,14 @@ Sovellus käyttää TiVi20Oa:n aiemmin luomia moduuleja. Ne ilmenevät seuraavas
 | Moduuli | Käyttötarkoitus |
 |---|---|
 `dbOperations.py` | Tietokantaobjektien käsittely
-`jotain.py` | Malline pääohjelmalle
+`uitemplate.py` | Malline pääohjelmalle
+
+## Sovelluksen kirjastot, moduulit ja tiedostot
+Sovellus koostuu seuraavista tiedostoista ja hakemistoista:
+
+| Hakemisto tai tiedosto | Käyttötarkoitus |
+|---|---|
+`exportTool.py` | Varsinainen sovellus
+`exportTool.ui` | Sovelluksen käyttöliittymän qml-pohjainen käyttöliittymä
+`exportTool_ui.py` | Käyttöliittymä python-kielellä
+
