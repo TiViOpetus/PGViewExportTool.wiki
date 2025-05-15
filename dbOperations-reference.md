@@ -1,6 +1,6 @@
 # DBOPERATIONS-module
 
-`dbOperations.py` on moduuli, joka tarjoaa perustyökalut tietonannan objektien käyttämiseen. Moduuli perustuu `PsycoPG2`-kirjastoon.Se sisältää seuraavat luokat:
+`dbOperations.py` on moduuli, joka tarjoaa perustyökalut tietonannan objektien käyttämiseen. Moduuli perustuu `Psycopg2`-kirjastoon.Se sisältää seuraavat luokat:
 
 | Luokka | Käyttötarkoitus |
 |---|---|
@@ -74,7 +74,7 @@ dbConnection = dbOperations.DbConnection(settingsDictionary)
 dbConnection.addToTable('asiakas', {'etunimi': 'Erkki', 'sukunimi': 'Esimerkki'})
 ```
 ### readAllColumnsFromTable
-Metodi palauttaa taulun rivin monikkona (tuple). Jos tulosjoukossa (resultset) on useita rivejä niistä muodostuu lista (list)
+Metodi palauttaa listan (list), jonka jäseninä on monikoita (tuple)
 
 ```python
 dbConnection2 = dbOperations.DbConnection(settingsDictionary)
@@ -84,3 +84,22 @@ print(asiakasLista)
 
 Esimerkin koodi tulostaa seuraavat tiedot: `[('Erkki', 'Esimerkki'), ('Essi', 'Esimerkki')]`
 
+### updateBinaryField
+`updateBinaryField(self, table: str, column: str, criteriaColumn: str, criteriaValue, data)`-metodin avulla päivitetään binääritietoja sisältävää saraketta. Binääritietona (data) voi olla esim. kuvatiedosto tai äänitiedosto. Psycopg2-kirjasto tallentaa tiedot aina monikkoina. Metodia käytettäessä ei tarvitse käyttää monikoita. Sisäisesti metodi käyttää monikkoa seuraavalla tavalla:
+
+```python
+# Määritellään f-stringin avulla lopullinen SQL-lause, paikkamerkki %s korvautuu binääritiedolla data
+sqlClause = f'UPDATE {table} SET  {column} = %s WHERE {criteriaColumn} = {criteriaValue}'
+
+# Suoritetaan SQL-lause ja lisätään data-muuttuja monikkona käyttäen sulkuja ja pilkkua
+cursor.execute(sqlClause, (data,))
+```
+
+Seuraavassa esimerkissä päivitetään auton kuva auto-taulussa, jonka rekisterinumero on XYZ-123. Auton kuva on luettu muuttujaan pictureData
+
+```python
+numberPlate = 'XYZ-123'
+dbConnection3 = dbOperations.DbConnection(settingsDictionary)
+dbConnection3.updateBinaryField('auto', 'kuva', 'rekisterinumero', f"'{numberPlate}'", pictureData)
+```
+Huomaa, että esimerkissä rekisterinumeron pitää olla SQL-merkkijono, jossa on puolilainausmerkit.
