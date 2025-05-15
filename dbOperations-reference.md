@@ -34,6 +34,6 @@ self.port | Palvelimen käyttämä porttinumero
 self.databaseName | Tietokannan nimi
 self.userName | Käyttäjätunnus
 self.password | Tunnukseen liitetty salasana
-self.connectionString | Edellisistä tiedoista muodostetty yheysmerkkijono
+self.connectionString | Edellisistä tiedoista muodostettu yhteysmerkkijono
 
 ### Metodit
