@@ -60,3 +60,16 @@ Metodit:
 
 ### AddToTable
 `addToTable(self, table: str, data: dict)`-metodilla lisätään sanakirjan tiedot taulun uudeksi tietueeksi. Sanakirjan avaimet ovat samat kuin taulun sarakkeiden nimet. Seuraavassa esimerkissä lisätään tauluun `asiakas` sarakkeiden `etunimi` ja ?`sukunimi` arvot
+
+Esimerkki:
+
+```python
+settingsDictionary = {'server': 'localhost',
+                      'port': '5432',
+                      'database': 'testaus',
+                      'userName': 'postgres',
+                      'password': 'Q2werty7'}
+
+dbConnection = dbOperations.DbConnection(settingsDictionary)
+dbConnection.addToTable('asiakas', {'etunimi': 'Erkki', 'sukunimi': 'Esimerkki'})
+```
