@@ -82,4 +82,5 @@ asiakasLista = dbConnection2.readAllColumnsFromTable('asiakas')
 print(asiakasLista)
 ```
 
-Esimerkin koodi tulostaa seuraavat tiedot: `[('Erkki', 'Esimerkki'), ('Essi', 'Esimerkki')]
+Esimerkin koodi tulostaa seuraavat tiedot: `[('Erkki', 'Esimerkki'), ('Essi', 'Esimerkki')]`
+
