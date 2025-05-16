@@ -75,8 +75,10 @@ dbConnection.addToTable('asiakas', {'etunimi': 'Erkki', 'sukunimi': 'Esimerkki'}
 ```
 
 ### filterColumsFromTable
-`filterColumsFromTable(self, table: str, columns: list, filter:str)`-metodi palauttaa annetun ehdon täyttävän tulosjoukon, jonka sarakkeet on määritelty metodin argumentteina.` `filter`-argumentti määritellään FString-komennolla, jotta merkkijonoihin saadaan SQL:n vaatimat puolilainausmerkit `'`
+`filterColumsFromTable(self, table: str, columns: list, filter:str)`-metodi palauttaa annetun ehdon täyttävän tulosjoukon, jonka sarakkeet on määritelty metodin argumentteina. `filter`-argumentti määritellään FString-komennolla, jotta merkkijonoihin saadaan SQL:n vaatimat puolilainausmerkit `'`
+
 Esimerkki:
+
 ```python
 settingsDictionary = {'server': 'localhost',
                       'port': '5432',
@@ -109,8 +111,6 @@ dbConnection4.modifyTableData('asiakas', 'sukunimi', newValue, 'etunimi', criter
 ```
 ### readAllColumnsFromTable
 Metodi palauttaa listan (list), jonka jäseninä on monikoita (tuple)
-
-
 
 ```python
 dbConnection2 = dbOperations.DbConnection(settingsDictionary)
