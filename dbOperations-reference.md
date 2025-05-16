@@ -89,7 +89,24 @@ filterText = f"etunimi = 'Jakke'"
 results = dbConnection3.filterColumsFromTable('asiakas', ['etunimi', 'sukunimi'], filterText)
 print(results)
 ```
+### modifyTableData
+`modifyTableData(self, table: str, column: str, newValue, criteriaColumn: str, criteriaValue)`-metodin avulla voidaan päivittää taulun _table_ ehdot täyttävien tietueiden sarakkeen _column_ uudeksi arvoksi _newValue. Ehto määritellään sarakkeen _criteriaColumn_ arvon _criteriaValue_ perusteella.
 
+Esimerkki:
+
+```python
+settingsDictionary = {'server': 'localhost',
+                      'port': '5432',
+                      'database': 'testaus',
+                      'userName': 'postgres',
+                      'password': 'Q2werty7'}
+
+dbConnection4 = dbOperations.DbConnection(settingsDictionary)
+
+criteriaValue = f"'Essi'"
+newValue = f"'Eräjärvi'"
+dbConnection4.modifyTableData('asiakas', 'sukunimi', newValue, 'etunimi', criteriaValue)
+```
 ### readAllColumnsFromTable
 Metodi palauttaa listan (list), jonka jäseninä on monikoita (tuple)
 
