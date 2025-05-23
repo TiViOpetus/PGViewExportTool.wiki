@@ -49,3 +49,38 @@ SELECT DISTINCT table_type
 		WHERE table_schema NOT IN ('information_schema', 'pg_catalog');
 ```
 `DISTINCT`-määre näyttää arvon vain kerran.
+
+# CSV-tiedostojen muodostaminen
+
+CSV-tiedostot (Comma Separated Values) ovat yksi tärkeimmistä siirtomuodoista, kun tietoja viedään tietokannoista muihin ohjelmiin tai niitä tuodaan muista sovelluksista tietokantaan. Koska maailmassa on kaksi desimaalierotin järjestelmää: desimaalipilkku `,` tai desimaalipiste `.`, CSV-tiedostossa erotin merkkinä arvojen välillä on joko pilkku `,` (kun käytetään desimaalipistettä) tai puolipiste `;` (kun käytetään desimaalipilkkua). Joissakin yhteyksissä käytetään erottimena sarkainta `\t` tai jotain aivan muuta merkkiä, kuten pystyviivaa `|`.
+
+Tietokannasta luettu data on yleensä listamuotoista, josta on helppo muodostaa CSV-tiedostoja käyttämällä **for-in**-silmukoita. Seuraavassa esimerkissä muodostetaan CSV-tiedoston otsikot:
+
+```python
+def createCSVdata(self, separator=';', textIdentifier='"'):
+
+        # Luodaan CSV-tiedoston otsikot
+        headerRow = ''
+        for item in self.columnNamesList:
+            headerRow = headerRow + item + separator
+
+        # Poistetaan otsikkorivin viimeinen erotinmerkki
+        headerRow = headerRow[:-1] # Poistetaan viimeisen sarakkeen jälkeen tuleva erotinmerkki
+        headerRow = headerRow + '\\n' # Lisätään rivinvaihto 
+
+        dataRows = ''
+        dataRow = ''
+        for row in self.resultSet:
+            print('Rivi', row)
+            for columnValue in row:
+                print('Sarake', columnValue)
+                columnValue = str(columnValue)
+                dataRow = dataRow + columnValue + separator
+            dataRow = dataRow[:-1]
+            dataRows = dataRows + dataRow + '\\n'
+        
+
+        print('Otsikot:', headerRow)
+        print('Data', dataRows)
+
+```
