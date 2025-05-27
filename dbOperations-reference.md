@@ -48,7 +48,9 @@ Metodit:
 
 * `filterColumsFromTable(self, table: str, columns: list, filter:str) -> list | None` : Lukee taulusta _table_ suodatusehdot _filter_ täyttävät  rivit ja näyttää määritellyt sarakkeet _columns_
 
-* ` getPgTimestamp(self) -> str` : Hakee tietokantapalvelimelta aikaleiman ja muuntaa sen Python-muotoon
+* `def getColumnNames(self, table: str) -> list` : Hakee taulun tai näkymän sarakkeiden nimet
+
+* `getPgTimestamp(self) -> str` : Hakee tietokantapalvelimelta aikaleiman ja muuntaa sen Python-muotoon
 
 * `modifyTableData(self, table: str, column: str, newValue, criteriaColumn: str, criteriaValue) -> None` : Muokataan taulun _table_ sarakkeen _colunm_ arvoksi _newValue_, kun ehtosarkkeen _criteriaColumn_ arvona on _criteriaValue_
 
@@ -57,6 +59,8 @@ Metodit:
 * `readColumsFromTable(self, table: str, columns: list) -> list` : Lukee taulusta _table_ listana _columns_ annettujen sarakkeiden tiedot
 
 * `updateBinaryField(self, table: str, column: str, criteriaColumn: str, criteriaValue, data) -> None` : Päivitetään taulun _table_ binäärisaraketta _column_, kun ehtosarakkeen _criteriaColumn_ arvona on _criteriaValue_, binääritieto on _data_-argumenttina
+
+
 
 ### addToTable
 `addToTable(self, table: str, data: dict)`-metodilla lisätään sanakirjan tiedot taulun uudeksi tietueeksi. Sanakirjan avaimet ovat samat kuin taulun sarakkeiden nimet. Seuraavassa esimerkissä lisätään tauluun `asiakas` sarakkeiden `etunimi` ja ?`sukunimi` arvot
